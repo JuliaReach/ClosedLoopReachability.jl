@@ -163,33 +163,33 @@ for hdot0_0i in hdot0_0
     print_timed(res)
 end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Running flowpipe construction with central advisories:
 Running instance hdot0(0) = -19.5:
-  0.000566 seconds (1.48 k allocations: 231.906 KiB)
+  0.000627 seconds (1.48 k allocations: 231.906 KiB)
 Property checking:
-  0.000664 seconds (6.06 k allocations: 261.078 KiB)
+  0.000556 seconds (6.06 k allocations: 261.078 KiB)
   The property is satisfied.
 Total analysis time:
-  0.013534 seconds (12.75 k allocations: 1.283 MiB, 0.00% compilation time)
+  0.013629 seconds (12.75 k allocations: 1.283 MiB, 0.00% compilation time)
 Running instance hdot0(0) = -22.5:
   0.000560 seconds (1.48 k allocations: 231.906 KiB)
 Property checking:
-  0.000753 seconds (6.06 k allocations: 261.078 KiB)
+  0.000476 seconds (6.06 k allocations: 261.078 KiB)
   The property is satisfied.
 Total analysis time:
-  0.001420 seconds (7.62 k allocations: 1.026 MiB)
+  0.001113 seconds (7.62 k allocations: 1.026 MiB)
 Running instance hdot0(0) = -25.5:
-  0.000548 seconds (1.48 k allocations: 231.906 KiB)
+  0.000575 seconds (1.48 k allocations: 231.906 KiB)
 Property checking:
-  0.000161 seconds (1.65 k allocations: 70.859 KiB)
+  0.000134 seconds (1.65 k allocations: 70.859 KiB)
   The property is violated.
 Total analysis time:
-  0.000766 seconds (3.21 k allocations: 860.562 KiB)
+  0.000761 seconds (3.21 k allocations: 860.562 KiB)
 Running instance hdot0(0) = -28.5:
-  0.000522 seconds (1.49 k allocations: 233.938 KiB)
+  0.000579 seconds (1.49 k allocations: 233.938 KiB)
 Property checking:
-  0.000152 seconds (1.65 k allocations: 70.859 KiB)
+  0.000145 seconds (1.65 k allocations: 70.859 KiB)
   The property is violated.
 Total analysis time:
-  0.000724 seconds (3.22 k allocations: 862.594 KiB)</code></pre><h2 id="Results"><a class="docs-heading-anchor" href="#Results">Results</a><a id="Results-1"></a><a class="docs-heading-anchor-permalink" href="#Results" title="Permalink"></a></h2><p>Preprocess the results (extend from time points to time intervals):</p><pre><code class="language-julia hljs">function extend_x(X::Singleton; Δ=Δτ)
+  0.000775 seconds (3.22 k allocations: 862.594 KiB)</code></pre><h2 id="Results"><a class="docs-heading-anchor" href="#Results">Results</a><a id="Results-1"></a><a class="docs-heading-anchor-permalink" href="#Results" title="Permalink"></a></h2><p>Preprocess the results (extend from time points to time intervals):</p><pre><code class="language-julia hljs">function extend_x(X::Singleton; Δ=Δτ)
     return LineSegment(center(X) .- [Δ, 0], center(X))
 end
 
@@ -220,4 +220,4 @@ for (i, c) in [(1, :brown), (2, :green), (3, :orange), (4, :cyan)]
 end
 plot!(fig, xlims=(14.9, 25), ylims=(-310, -70))
 # Plots.savefig(&quot;VerticalCAS.png&quot;)  # command to save the plot to a file
-fig = DisplayAs.Text(DisplayAs.PNG(fig))</code></pre><img src="b0e54460.png" alt="Example block output" width="600" height="400"/></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../Unicycle/">« Unicycle</a><a class="docs-footer-nextpage" href="../../lib/problems/">Problem types »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 8 December 2026 21:35">Tuesday 8 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+fig = DisplayAs.Text(DisplayAs.PNG(fig))</code></pre><img src="b0e54460.png" alt="Example block output" width="600" height="400"/></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../Unicycle/">« Unicycle</a><a class="docs-footer-nextpage" href="../../lib/problems/">Problem types »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 8 December 2026 23:21">Tuesday 8 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

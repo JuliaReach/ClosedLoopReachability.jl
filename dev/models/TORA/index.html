@@ -151,32 +151,32 @@ function run(; scenario1::Bool, ReLUtanh_activations)
     return sol, sim, times
 end;</code></pre><h3 id="Scenario-1-3"><a class="docs-heading-anchor" href="#Scenario-1-3">Scenario 1</a><a class="docs-heading-anchor-permalink" href="#Scenario-1-3" title="Permalink"></a></h3><p>Run the verification benchmark:</p><pre><code class="language-julia hljs">sol_r, sim_r, _ = run(scenario1=true, ReLUtanh_activations=nothing);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"># Running analysis of scenario 1 with ReLU activations
 Flowpipe construction:
-  4.583457 seconds (7.05 M allocations: 513.743 MiB, 3.80% gc time)
+  3.713538 seconds (4.29 M allocations: 344.551 MiB, 3.50% gc time)
 Property checking:
-  0.282907 seconds (350.73 k allocations: 30.110 MiB)
+  0.296415 seconds (322.94 k allocations: 26.839 MiB)
   The property is satisfied.
 Total analysis time:
-  4.883444 seconds (7.41 M allocations: 545.079 MiB, 3.57% gc time, 0.00% compilation time)
+  4.027735 seconds (4.62 M allocations: 372.615 MiB, 3.23% gc time, 0.00% compilation time)
 Simulation:
-  0.627403 seconds (1.47 M allocations: 94.506 MiB, 0.00% compilation time)</code></pre><h3 id="Scenario-2-3"><a class="docs-heading-anchor" href="#Scenario-2-3">Scenario 2</a><a class="docs-heading-anchor-permalink" href="#Scenario-2-3" title="Permalink"></a></h3><p>Run the verification benchmark for the controller with sigmoid activations:</p><pre><code class="language-julia hljs">sol_sig, sim_sig, times_sig = run(scenario1=false, ReLUtanh_activations=false);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"># Running analysis of scenario 2 with sigmoid activations
+  0.633616 seconds (1.47 M allocations: 94.481 MiB, 0.00% compilation time)</code></pre><h3 id="Scenario-2-3"><a class="docs-heading-anchor" href="#Scenario-2-3">Scenario 2</a><a class="docs-heading-anchor-permalink" href="#Scenario-2-3" title="Permalink"></a></h3><p>Run the verification benchmark for the controller with sigmoid activations:</p><pre><code class="language-julia hljs">sol_sig, sim_sig, times_sig = run(scenario1=false, ReLUtanh_activations=false);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"># Running analysis of scenario 2 with sigmoid activations
 Flowpipe construction:
-  2.341252 seconds (3.78 M allocations: 273.095 MiB, 3.97% gc time)
+  1.903965 seconds (2.33 M allocations: 184.094 MiB, 3.51% gc time)
 Property checking:
-  0.000827 seconds (947 allocations: 79.516 KiB)
+  0.000853 seconds (877 allocations: 71.078 KiB)
   The property is satisfied.
 Total analysis time:
-  2.354361 seconds (3.78 M allocations: 274.203 MiB, 3.95% gc time, 0.00% compilation time)
+  1.917021 seconds (2.33 M allocations: 185.194 MiB, 3.49% gc time, 0.00% compilation time)
 Simulation:
-  0.098404 seconds (84.62 k allocations: 5.100 MiB, 0.00% compilation time)</code></pre><p>Run the verification benchmark for the controller with ReLU/tanh activations:</p><pre><code class="language-julia hljs">sol_rt, sim_rt, times_rt = run(scenario1=false, ReLUtanh_activations=true);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"># Running analysis of scenario 2 with ReLUtanh activations
+  0.096871 seconds (84.62 k allocations: 5.105 MiB, 0.00% compilation time)</code></pre><p>Run the verification benchmark for the controller with ReLU/tanh activations:</p><pre><code class="language-julia hljs">sol_rt, sim_rt, times_rt = run(scenario1=false, ReLUtanh_activations=true);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi"># Running analysis of scenario 2 with ReLUtanh activations
 Flowpipe construction:
-  1.140019 seconds (1.89 M allocations: 137.412 MiB)
+  1.002256 seconds (1.16 M allocations: 92.280 MiB, 5.20% gc time)
 Property checking:
-  0.000858 seconds (947 allocations: 79.516 KiB)
+  0.000831 seconds (877 allocations: 71.078 KiB)
   The property is satisfied.
 Total analysis time:
-  1.180339 seconds (1.90 M allocations: 138.215 MiB, 3.32% gc time)
+  1.003292 seconds (1.16 M allocations: 93.075 MiB, 5.19% gc time)
 Simulation:
-  0.009935 seconds (30.32 k allocations: 2.037 MiB)</code></pre><h2 id="Results"><a class="docs-heading-anchor" href="#Results">Results</a><a id="Results-1"></a><a class="docs-heading-anchor-permalink" href="#Results" title="Permalink"></a></h2><h3 id="Scenario-1-4"><a class="docs-heading-anchor" href="#Scenario-1-4">Scenario 1</a><a class="docs-heading-anchor-permalink" href="#Scenario-1-4" title="Permalink"></a></h3><p>Preprocess the results:</p><pre><code class="language-julia hljs">solz = overapproximate(sol_r, Zonotope);</code></pre><p>Script to plot the results:</p><pre><code class="language-julia hljs">function plot_helper1(vars)
+  0.010904 seconds (30.32 k allocations: 2.037 MiB)</code></pre><h2 id="Results"><a class="docs-heading-anchor" href="#Results">Results</a><a id="Results-1"></a><a class="docs-heading-anchor-permalink" href="#Results" title="Permalink"></a></h2><h3 id="Scenario-1-4"><a class="docs-heading-anchor" href="#Scenario-1-4">Scenario 1</a><a class="docs-heading-anchor-permalink" href="#Scenario-1-4" title="Permalink"></a></h3><p>Preprocess the results:</p><pre><code class="language-julia hljs">solz = overapproximate(sol_r, Zonotope);</code></pre><p>Script to plot the results:</p><pre><code class="language-julia hljs">function plot_helper1(vars)
     fig = plot()
     plot!(fig, project(safe_states, vars); color=:lightgreen, lab=&quot;safe&quot;)
     plot!(fig, solz; vars=vars, color=:yellow, lw=0, alpha=1, lab=&quot;&quot;)
@@ -187,11 +187,11 @@ end;</code></pre><p>Plot the results:</p><pre><code class="language-julia hljs">
 fig = plot_helper1(vars)
 plot!(fig; xlab=&quot;x₁&quot;, ylab=&quot;x₂&quot;)
 # Plots.savefig(fig, &quot;TORA-ReLU-x1-x2.png&quot;)  # command to save the plot to a file
-fig = DisplayAs.Text(DisplayAs.PNG(fig))</code></pre><img src="d2263e9a.png" alt="Example block output" width="600" height="400"/><pre><code class="language-julia hljs">vars = (3, 4)
+fig = DisplayAs.Text(DisplayAs.PNG(fig))</code></pre><img src="52614cda.png" alt="Example block output" width="600" height="400"/><pre><code class="language-julia hljs">vars = (3, 4)
 fig = plot_helper1(vars)
 plot!(fig; xlab=&quot;x₃&quot;, ylab=&quot;x₄&quot;)
 # Plots.savefig(fig, &quot;TORA-ReLU-x3-x4.png&quot;)  # command to save the plot to a file
-fig = DisplayAs.Text(DisplayAs.PNG(fig))</code></pre><img src="a9cfad43.png" alt="Example block output" width="600" height="400"/><h3 id="Scenario-2-4"><a class="docs-heading-anchor" href="#Scenario-2-4">Scenario 2</a><a class="docs-heading-anchor-permalink" href="#Scenario-2-4" title="Permalink"></a></h3><p>Script to plot the results:</p><pre><code class="language-julia hljs">Tint = try convert(Int, T2) catch; T2 end;
+fig = DisplayAs.Text(DisplayAs.PNG(fig))</code></pre><img src="63f90822.png" alt="Example block output" width="600" height="400"/><h3 id="Scenario-2-4"><a class="docs-heading-anchor" href="#Scenario-2-4">Scenario 2</a><a class="docs-heading-anchor-permalink" href="#Scenario-2-4" title="Permalink"></a></h3><p>Script to plot the results:</p><pre><code class="language-julia hljs">Tint = try convert(Int, T2) catch; T2 end;
 
 function plot_helper2(sol, sim, times)
     vars = (1, 2)
@@ -219,7 +219,7 @@ lens!(fig, [-0.785, -0.735], [-0.47, -0.41]; inset=(1, bbox(0.2, 0.4, 0.2, 0.2))
 lens!(fig, [0.09, 0.22], [-0.9, -0.8]; inset=(1, bbox(0.6, 0.4, 0.2, 0.2)),
       lc=:black, xticks=[0.1, 0.2], yticks=[-0.9, -0.8], subplot=3)
 # Plots.savefig(fig, &quot;TORA-sigmoid.png&quot;)  # command to save the plot to a file
-fig = DisplayAs.Text(DisplayAs.PNG(fig))</code></pre><img src="b0d7aa8a.png" alt="Example block output" width="600" height="400"/><pre><code class="language-julia hljs">fig = plot_helper2(sol_rt, sim_rt, times_rt)
+fig = DisplayAs.Text(DisplayAs.PNG(fig))</code></pre><img src="48ba6b51.png" alt="Example block output" width="600" height="400"/><pre><code class="language-julia hljs">fig = plot_helper2(sol_rt, sim_rt, times_rt)
 lens!(fig, [-0.785, -0.735], [-0.47, -0.41]; inset=(1, bbox(0.2, 0.4, 0.2, 0.2)),
       lc=:black, xticks=[-0.77, -0.75], yticks=[-0.45, -0.43], subplot=3)
 if !verification
@@ -227,4 +227,4 @@ if !verification
           lc=:black, xticks=[0, 0.2], yticks=[-0.8, -0.7], subplot=3)
 end
 # Plots.savefig(fig, &quot;TORA-ReLUtanh.png&quot;)  # command to save the plot to a file
-fig = DisplayAs.Text(DisplayAs.PNG(fig))</code></pre><img src="7bef6c9d.png" alt="Example block output" width="600" height="400"/></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../SpacecraftDocking/">« Spacecraft Docking</a><a class="docs-footer-nextpage" href="../Unicycle/">Unicycle »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 8 December 2026 21:35">Tuesday 8 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+fig = DisplayAs.Text(DisplayAs.PNG(fig))</code></pre><img src="42fe66c1.png" alt="Example block output" width="600" height="400"/></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../SpacecraftDocking/">« Spacecraft Docking</a><a class="docs-footer-nextpage" href="../Unicycle/">Unicycle »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 8 December 2026 23:21">Tuesday 8 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
