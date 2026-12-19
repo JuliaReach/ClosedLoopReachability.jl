@@ -21,9 +21,9 @@ end
 # constructor from a bulk input
 function EnsembleSimulationSolution(simulations, controls, disturbances)
     n = length(simulations)  # number of pieces
-    m = length(simulations[1])  # number of trajectories
+    m = length(simulations[1].u)  # number of trajectories
     @assert n == length(controls) == length(disturbances) "incompatible lengths"
-    @assert all(m == length(piece) for piece in simulations)
+    @assert all(m == length(piece.u) for piece in simulations)
 
     simulations_new = @inbounds [[simulations[i].u[j] for i in 1:n] for j in 1:m]
     controls_new = @inbounds [[controls[i][j] for i in 1:n] for j in 1:m]
