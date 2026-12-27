@@ -159,11 +159,9 @@ function _solve(cp::ControlledPlant,
                                       reconstruction_method, algorithm_controller, controller,
                                       preprocessing, postprocessing, input_splitter)
     # parallelize analysis of the remaining parts
-    @cthreads PARALLEL for i in 2:length(results)
-        @inbounds results[i] = _solve_one(R, X₀s[i], W₀, S, t0, t1, algorithm_plant,
-                                          reconstruction_method, algorithm_controller, controller,
-                                          preprocessing, postprocessing, input_splitter)
-    end
+    _solve_all!(results, 2:length(results), R, X₀s, W₀, S, t0, t1, algorithm_plant,
+                reconstruction_method, algorithm_controller, controller, preprocessing,
+                postprocessing, input_splitter)
     # collect results from all threads
     for Fs in results
         append!(flowpipes, Fs)
@@ -179,7 +177,7 @@ function _solve(cp::ControlledPlant,
         prev_part = pop!(waiting_list)
         k = prev_part.k + 1
         t = tend(prev_part.F)
-        R = prev_part.F(t)
+        R = prev_part.F[end]  # reach set at time `t`
         X₀ = set(_project_oa(R, st_vars, t;
                              remove_zero_generators=remove_zero_generators))
         t0 = tvec[k]
@@ -187,12 +185,9 @@ function _solve(cp::ControlledPlant,
         X₀s = haskey(splitter, k) ? apply(splitter[k], X₀) : [X₀]
         results = Vector{Vector{Flowpipe}}(undef, length(X₀s))
         # parallelize analysis
-        @cthreads PARALLEL for i in eachindex(results)
-            @inbounds results[i] = _solve_one(R, X₀s[i], W₀, S, t0, t1, algorithm_plant,
-                                              reconstruction_method, algorithm_controller,
-                                              controller, preprocessing, postprocessing,
-                                              input_splitter)
-        end
+        _solve_all!(results, eachindex(results), R, X₀s, W₀, S, t0, t1, algorithm_plant,
+                    reconstruction_method, algorithm_controller, controller, preprocessing,
+                    postprocessing, input_splitter)
         # collect results from all threads
         for Fs in results
             append!(flowpipes, Fs)
@@ -205,6 +200,21 @@ function _solve(cp::ControlledPlant,
     end
 
     return MixedFlowpipe(flowpipes)
+end
+
+# analyze the sets in `X₀s` with the given indices (possibly in parallel) and write to `results`
+#
+# this is a separate function because the variables captured by the (threaded) loop would be boxed
+# if they were reassigned in the same function
+function _solve_all!(results, indices, R, X₀s, W₀, S, t0, t1, algorithm_plant,
+                     reconstruction_method, algorithm_controller, controller, preprocessing,
+                     postprocessing, input_splitter)
+    @cthreads PARALLEL for i in indices
+        @inbounds results[i] = _solve_one(R, X₀s[i], W₀, S, t0, t1, algorithm_plant,
+                                          reconstruction_method, algorithm_controller, controller,
+                                          preprocessing, postprocessing, input_splitter)
+    end
+    return results
 end
 
 function controller_forward(algorithm_controller, controller, X, preprocessing, postprocessing)
