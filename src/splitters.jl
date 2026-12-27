@@ -32,9 +32,9 @@ function ZonotopeSplitter(generators=nothing, splits=nothing)
         # default: one split per generator
         function split_fun(Z)
             p = ngens(Z)
-            generators = 1:p
-            splits = ones(Int, p)
-            return split(Z, generators, splits)
+            _generators = 1:p
+            _splits = ones(Int, p)
+            return split(Z, _generators, _splits)
         end
     else
         split_fun = Z -> split(Z, generators, splits)
